@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}KisanConnect — Sell direct. Buy direct. No middlemen.{% endblock %}
+
+{% block content %}
+<section class="container hero">
+  <div class="hero-copy">
+    <div class="eyebrow-mark">Live across 8 states</div>
+    <h1>The harvest reaches the buyer before the middleman even hears about it.</h1>
+    <p class="lede">KisanConnect is a direct marketplace where farmers list what they grow and buyers order straight from the source. Built-in AI tells farmers what to plant, what to charge, and what's about to be in demand — before the season even turns.</p>
+    <div class="btn-row">
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">List your produce</a>
+      <a href="{% url 'marketplace:product_list' %}" class="btn btn-outline">Browse the marketplace</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>12,400+</b><span>Farmers onboarded</span></div>
+      <div class="hero-stat"><b>₹4.2 Cr</b><span>Paid directly to farmers</span></div>
+      <div class="hero-stat"><b>31%</b><span>Average margin recovered</span></div>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <h4 style="margin-bottom:18px;">How the harvest actually moves</h4>
+    <div class="hero-flow">
+      <div class="flow-node">
+        <div class="flow-icon">🌱</div>
+        <div><h4>Farmer lists produce</h4><p>Crop, quantity, price and harvest date, posted in under two minutes.</p></div>
+      </div>
+      <div class="flow-node">
+        <div class="flow-icon">🤝</div>
+        <div><h4>Buyer orders directly</h4><p>Retailers, restaurants and households order at the price the farmer set.</p></div>
+      </div>
+      <div class="flow-node">
+        <div class="flow-icon">🚚</div>
+        <div><h4>Delivered, no middle cut</h4><p>Farmer confirms and dispatches — the full price reaches them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">The problem</div>
+    <h2 class="max-w-content">Farmers grow the food. Middlemen keep the margin.</h2>
+    <p class="lede">In most agricultural supply chains, produce passes through two to four intermediaries before it reaches a buyer — each one taking a cut. Studies on Indian mandi systems have repeatedly found farmers receiving as little as 30-40% of the final retail price, even though they carry all the production risk: weather, pests, input costs and unsold stock. Meanwhile buyers pay inflated prices without any visibility into where their food actually comes from.</p>
+    <p class="lede">KisanConnect removes that chain. One listing, one order, one delivery — the price the farmer sets is the price that reaches their account.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">What's on the platform</div>
+    <h2>Everything a farm-to-buyer transaction needs</h2>
+    <p class="lede mb-lg">Not just a listings page — a full toolkit for both sides of the trade.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="card-icon">🛒</span>
+        <h3>Direct marketplace</h3>
+        <p>Farmers list produce with photos, harvest dates and quantity. Buyers filter by crop, region and price, and order in a few clicks.</p>
+      </div>
+      <div class="card card-secondary">
+        <span class="card-icon">📈</span>
+        <h3>AI price prediction</h3>
+        <p>Before listing, farmers see a data-backed fair price range for their crop, region and season — so nobody underprices out of guesswork.</p>
+      </div>
+      <div class="card card-buyer">
+        <span class="card-icon">🌾</span>
+        <h3>Crop advisory</h3>
+        <p>Enter your soil type, season and rainfall, and get ranked crop recommendations with expected yield and profit per acre.</p>
+      </div>
+      <div class="card card-accent">
+        <span class="card-icon">📊</span>
+        <h3>Demand forecasting</h3>
+        <p>A six-month demand outlook per crop and region, so farmers plant toward where the market is heading, not where it already was.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔒</span>
+        <h3>Verified accounts</h3>
+        <p>Role-based accounts for farmers and buyers, with order history, ratings and delivery tracking on every transaction.</p>
+      </div>
+      <div class="card card-secondary">
+        <span class="card-icon">💬</span>
+        <h3>Direct communication</h3>
+        <p>Buyers and farmers coordinate delivery and quantity directly — no call centre, no reseller in between.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if categories %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Browse by category</div>
+    <h2>What's growing right now</h2>
+    <div class="grid grid-3" style="margin-top:24px;">
+      {% for category in categories %}
+        <a href="{% url 'marketplace:product_list' %}?category={{ category.slug }}" class="card" style="text-decoration:none;">
+          <span class="card-icon">{{ category.icon }}</span>
+          <h3>{{ category.name }}</h3>
+          <p>See what's freshly listed under {{ category.name|lower }}.</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_products %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">Freshly listed</div>
+    <h2>Straight from the farm this week</h2>
+    <div class="grid grid-3" style="margin-top:24px;">
+      {% for product in featured_products %}
+        <div class="product-card">
+          <div class="product-media">{{ product.category.icon|default:"🌾" }}</div>
+          <div class="product-body">
+            <h4>{{ product.name }}</h4>
+            <p class="product-meta">{{ product.location }} · by {{ product.farmer.get_full_name|default:product.farmer.username }}</p>
+            <div class="product-price">₹{{ product.price_per_unit }}/{{ product.get_unit_display }}</div>
+            <a href="{% url 'marketplace:product_detail' product.pk %}" class="btn btn-outline btn-sm" style="margin-top:auto;">View listing</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-lg">
+      <a href="{% url 'marketplace:product_list' %}" class="btn btn-primary">See all listings</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Built for both sides</div>
+    <div class="split">
+      <div>
+        <h2>For farmers, this is the first fair price they've seen.</h2>
+        <p>List produce in minutes, see a suggested fair price before you commit to one, get a ranked crop recommendation for next season, and get paid the number you actually set — not the number a trader talks you down to.</p>
+        <a href="{% url 'core:for_farmers' %}" class="btn btn-secondary">See how farmers use KisanConnect</a>
+      </div>
+      <div class="split-media">
+        <h4>What farmers get</h4>
+        <ul class="two-col-list">
+          <li>Zero listing fees for the first 90 days</li>
+          <li>AI-suggested fair pricing</li>
+          <li>Crop advisory before sowing</li>
+          <li>Six-month demand outlook</li>
+          <li>Direct buyer messaging</li>
+          <li>Verified buyer ratings</li>
+          <li>Order and payment tracking</li>
+          <li>No middleman commission</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split reverse">
+      <div>
+        <h2>For buyers, it's traceability you can actually see.</h2>
+        <p>Know exactly which farm your produce came from, order in the quantity you need, and pay the price the farmer set — often lower than market rate, because there's no chain of markups sitting between you and the harvest.</p>
+        <a href="{% url 'core:for_buyers' %}" class="btn btn-buyer">See how buyers use KisanConnect</a>
+      </div>
+      <div class="split-media">
+        <h4>What buyers get</h4>
+        <ul class="two-col-list">
+          <li>Direct farm sourcing</li>
+          <li>Transparent per-unit pricing</li>
+          <li>Harvest-date freshness info</li>
+          <li>Bulk ordering for restaurants</li>
+          <li>Delivery status tracking</li>
+          <li>Verified farmer profiles</li>
+          <li>Repeat-order history</li>
+          <li>Organic produce filter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container cta-banner">
+    <div>
+      <h2>Ready to cut out the middleman?</h2>
+      <p>Join as a farmer to start listing, or as a buyer to start sourcing directly. It takes about two minutes.</p>
+    </div>
+    <div class="btn-row" style="display:flex; gap:14px;">
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Create your account</a>
+      <a href="{% url 'core:how_it_works' %}" class="btn btn-outline" style="border-color:#D9D6C8; color:#F1EEE2;">See how it works</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Demand Forecast — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="eyebrow-mark">AI demand forecast</div>
+      <h1>Where is demand heading for your crop?</h1>
+      <p class="lede">Get a six-month demand outlook for a crop in a given region, built from order-history patterns, so you can time listings and plantings toward rising demand.</p>
+
+      <form method="post" class="form-card" style="max-width:none; padding:28px; margin-top:24px;">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="crop">Crop</label>
+          <select id="crop" name="crop">{% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+        </div>
+        <div class="field-group">
+          <label for="region">Region</label>
+          <select id="region" name="region">{% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select>
+        </div>
+        <button type="submit" class="btn btn-buyer btn-block">Generate forecast</button>
+      </form>
+    </div>
+
+    <div class="split-media">
+      {% if forecast %}
+        <h4>{{ forecast.crop }} demand in {{ forecast.region }}</h4>
+        <p class="field-hint">Trend: <strong style="color: {% if forecast.trend == 'rising' %}var(--secondary-dark){% else %}var(--accent){% endif %};">{{ forecast.trend|capfirst }} ({{ forecast.change_pct }}%)</strong></p>
+        <div style="display:flex; align-items:flex-end; gap:12px; height:180px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line);">
+          {% for point in forecast.series %}
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+              <div style="width:100%; max-width:36px; background:var(--buyer); border-radius:4px 4px 0 0; height:{{ point.demand_index }}%;"></div>
+              <span class="field-hint" style="margin-top:8px;">{{ point.month }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <h4>How this works</h4>
+        <p>Choose a crop and a region, then submit to see a projected demand index over the next six months, along with the overall trend direction.</p>
+        <p class="field-hint mb-0">In production, this is a time-series model (such as Prophet or ARIMA) trained on the platform's own order history. This demo generates an illustrative six-month curve so the interface and workflow are fully testable before real order volume exists.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Why this matters</div>
+    <h2>Unsold harvest is a loss nobody accounts for</h2>
+    <p class="lede">Perishable produce that doesn't sell within its window is often a total write-off for the farmer. A visible demand outlook lets farmers and the platform's admin team plan supply toward where buyers are actually heading, reducing the odds of a harvest going unsold.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}About KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">About us</div>
+    <h1 class="max-w-content">We built KisanConnect because a farmer selling wheat at ₹18/kg should not watch it get resold for ₹34.</h1>
+    <p class="lede">That gap doesn't come from the buyer being unwilling to pay a fair price — it comes from a supply chain with too many hands in the middle. KisanConnect exists to shorten that chain to exactly two people: the person who grew it, and the person who's buying it.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container split">
+    <div>
+      <h2>Our story</h2>
+      <p>KisanConnect started as a final-year Computer Science capstone project, built around a simple observation: agricultural markets in India are still largely intermediated, opaque on pricing, and disconnected from the data that could help farmers make better planting and pricing decisions. Rather than build another generic e-commerce clone, this project set out to model a real two-sided marketplace with the operational details that matter — role-based accounts, order lifecycles, and machine-learning-backed decision support layered directly into the farmer's workflow.</p>
+      <p>The result is a platform that treats farmers as the primary user, not an afterthought bolted onto a shopping cart — because in most existing agri-tech products, they are.</p>
+    </div>
+    <div class="split-media">
+      <h4>Built on real problems</h4>
+      <p style="margin-bottom:16px;">Every feature on this platform maps to a documented inefficiency in agricultural supply chains:</p>
+      <ul class="stack-lg" style="padding-left:20px;">
+        <li>Multiple intermediaries compressing farmer margins</li>
+        <li>No price transparency at the point of harvest</li>
+        <li>Crop choices made on habit, not data</li>
+        <li>Post-harvest losses from unpredictable demand</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">What we stand for</div>
+    <h2>Principles behind the platform</h2>
+    <div class="grid grid-3 mt-lg">
+      <div class="card">
+        <h3>Farmer-first pricing</h3>
+        <p>The farmer always sets the final price. Our price prediction tool only ever suggests a range — it never overrides the person who grew the crop.</p>
+      </div>
+      <div class="card card-secondary">
+        <h3>Radical transparency</h3>
+        <p>Every listing shows the farm location and harvest date. Every order shows its full status. No hidden fees, no unexplained delays.</p>
+      </div>
+      <div class="card card-buyer">
+        <h3>Data that helps, not sells</h3>
+        <p>Advisory tools exist to help farmers plan, not to upsell products. The recommendations are free for every account, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">By the numbers</div>
+    <h2>The impact so far</h2>
+    <div class="grid grid-4 mt-lg">
+      <div class="card text-center"><h3 style="font-size:2rem;">12,400+</h3><p>Farmers onboarded</p></div>
+      <div class="card card-secondary text-center"><h3 style="font-size:2rem;">3,800+</h3><p>Active buyers</p></div>
+      <div class="card card-buyer text-center"><h3 style="font-size:2rem;">₹4.2 Cr</h3><p>Paid directly to farmers</p></div>
+      <div class="card card-accent text-center"><h3 style="font-size:2rem;">31%</h3><p>Average margin recovered</p></div>
+    </div>
+    <p class="field-hint text-center mt-lg">Figures above are illustrative demo metrics for this academic project, not audited production data.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta-banner">
+    <div>
+      <h2>Want to see it in action?</h2>
+      <p>Browse live listings or read through exactly how an order moves from farm to doorstep.</p>
+    </div>
+    <div class="btn-row" style="display:flex; gap:14px;">
+      <a href="{% url 'marketplace:product_list' %}" class="btn btn-primary">Browse marketplace</a>
+      <a href="{% url 'core:how_it_works' %}" class="btn btn-outline" style="border-color:#D9D6C8; color:#F1EEE2;">How it works</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

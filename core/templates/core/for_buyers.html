@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}For Buyers — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container hero" style="padding-top:24px;">
+    <div class="hero-copy">
+      <div class="eyebrow-mark">For buyers</div>
+      <h1>Buy straight from the farm that grew it.</h1>
+      <p class="lede">Whether you're stocking a shop, sourcing for a restaurant, or just buying for your household, order directly from verified farmers — with the farm location and harvest date shown on every listing.</p>
+      <div class="btn-row">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-buyer">Create your buyer account</a>
+        <a href="{% url 'marketplace:product_list' %}" class="btn btn-outline">Browse the marketplace</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h4>What changes for you</h4>
+      <div class="hero-flow">
+        <div class="flow-node">
+          <div class="flow-icon">🔎</div>
+          <div><h4>Full traceability</h4><p>Know exactly which farm and harvest date your produce came from.</p></div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">🏷️</div>
+          <div><h4>Fairer pricing</h4><p>No markup chain between you and the person who grew it.</p></div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">📦</div>
+          <div><h4>Order tracking</h4><p>Watch every order move from placed to delivered.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Built for every kind of buyer</div>
+    <h2>Whoever you're sourcing for</h2>
+    <div class="grid grid-4 mt-lg">
+      <div class="card card-buyer">
+        <span class="card-icon">🏪</span>
+        <h3>Retailers</h3>
+        <p>Stock your shop with fresh produce at transparent per-unit pricing, reordered on your schedule.</p>
+      </div>
+      <div class="card card-buyer">
+        <span class="card-icon">🍽️</span>
+        <h3>Restaurants & hotels</h3>
+        <p>Source consistent volumes with harvest-date visibility for menu planning and quality control.</p>
+      </div>
+      <div class="card card-buyer">
+        <span class="card-icon">🚛</span>
+        <h3>Wholesalers</h3>
+        <p>Order at scale directly from multiple farms, cutting out a layer of the traditional supply chain.</p>
+      </div>
+      <div class="card card-buyer">
+        <span class="card-icon">🏠</span>
+        <h3>Households</h3>
+        <p>Buy smaller quantities of fresh, traceable produce for personal or family use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split reverse">
+    <div>
+      <h2>Order with confidence</h2>
+      <p>Every farmer profile shows a rating built from past deliveries. Every listing shows the harvest date and farm location, so you're never buying blind. And every order has a visible status — placed, confirmed, dispatched, delivered — so you always know where it stands.</p>
+      <a href="{% url 'marketplace:product_list' %}" class="btn btn-buyer">Start browsing</a>
+    </div>
+    <div class="split-media">
+      <h4>What you'll need to sign up</h4>
+      <ul class="stack-lg" style="padding-left:20px;">
+        <li>Your name, email and phone number</li>
+        <li>Your city or delivery region</li>
+        <li>What kind of buyer you are (retailer, restaurant, wholesaler, household)</li>
+        <li>Your typical order volume (optional)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container cta-banner">
+    <div>
+      <h2>Know where your food comes from.</h2>
+      <p>Set up your buyer account and place your first direct order today.</p>
+    </div>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up as a buyer</a>
+  </div>
+</section>
+{% endblock %}

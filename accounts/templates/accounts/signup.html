@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Sign up — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <div class="eyebrow-mark" style="justify-content:center;">Create your account</div>
+      <h1>Join KisanConnect</h1>
+      <p class="lede" style="margin:0 auto;">Two minutes to set up. Choose farmer if you're selling produce, buyer if you're sourcing it.</p>
+    </div>
+
+    <div class="form-card" style="max-width:640px;">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="field-group">
+          <label>I am signing up as a</label>
+          <div class="radio-row">
+            <label><input type="radio" name="role" value="FARMER" required> 🌾 Farmer</label>
+            <label><input type="radio" name="role" value="BUYER" required checked> 🛒 Buyer</label>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field-group">
+            <label for="id_first_name">First name</label>
+            <input type="text" name="first_name" id="id_first_name" required>
+          </div>
+          <div class="field-group">
+            <label for="id_last_name">Last name</label>
+            <input type="text" name="last_name" id="id_last_name" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="id_username">Username</label>
+          <input type="text" name="username" id="id_username" required>
+        </div>
+
+        <div class="field-group">
+          <label for="id_email">Email address</label>
+          <input type="email" name="email" id="id_email" required>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field-group">
+            <label for="id_phone_number">Phone number</label>
+            <input type="tel" name="phone_number" id="id_phone_number" required>
+          </div>
+          <div class="field-group">
+            <label for="id_state">State</label>
+            <input type="text" name="state" id="id_state" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="id_village_or_city">Village / City</label>
+          <input type="text" name="village_or_city" id="id_village_or_city" required>
+        </div>
+
+        <div class="field-group">
+          <label for="id_land_size_acres">Land size in acres <span class="field-hint">(farmers only, optional)</span></label>
+          <input type="number" step="0.1" name="land_size_acres" id="id_land_size_acres">
+        </div>
+
+        <div class="field-group">
+          <label for="id_primary_crops">Primary crops <span class="field-hint">(farmers only, optional)</span></label>
+          <input type="text" name="primary_crops" id="id_primary_crops" placeholder="e.g. Wheat, Tomato, Onion">
+        </div>
+
+        <div class="field-group">
+          <label for="id_buyer_type">Buyer type <span class="field-hint">(buyers only, optional)</span></label>
+          <select name="buyer_type" id="id_buyer_type">
+            <option value="INDIVIDUAL">Individual household</option>
+            <option value="RETAILER">Retailer / shop</option>
+            <option value="RESTAURANT">Restaurant / hotel</option>
+            <option value="WHOLESALER">Wholesaler</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="id_business_name">Business name <span class="field-hint">(buyers only, optional)</span></label>
+          <input type="text" name="business_name" id="id_business_name">
+        </div>
+
+        <div class="field-group">
+          <label for="id_password1">Password</label>
+          <input type="password" name="password1" id="id_password1" required>
+        </div>
+        <div class="field-group">
+          <label for="id_password2">Confirm password</label>
+          <input type="password" name="password2" id="id_password2" required>
+        </div>
+
+        {% if form.errors %}
+          <div class="alert alert-error">
+            <ul class="errorlist mb-0">
+              {% for field in form %}{% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}{% endfor %}
+              {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+      <p class="text-center field-hint mt-lg mb-0">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

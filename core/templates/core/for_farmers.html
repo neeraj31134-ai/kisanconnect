@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}For Farmers — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container hero" style="padding-top:24px;">
+    <div class="hero-copy">
+      <div class="eyebrow-mark">For farmers</div>
+      <h1>Sell what you grow, at the price you set.</h1>
+      <p class="lede">No mandi fees, no commission agent, no waiting to find out what your harvest was worth after someone else already sold it. List your produce, get an AI-backed price suggestion, and take orders directly from buyers.</p>
+      <div class="btn-row">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-secondary">Create your farmer account</a>
+        <a href="{% url 'advisory:crop_advisory' %}" class="btn btn-outline">Try crop advisory</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h4>What changes for you</h4>
+      <div class="hero-flow">
+        <div class="flow-node">
+          <div class="flow-icon">💰</div>
+          <div><h4>Full price, no cut</h4><p>The number you list is the number you're paid.</p></div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">🧭</div>
+          <div><h4>Data before you decide</h4><p>Know the fair price and the right crop before you commit.</p></div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-icon">📦</div>
+          <div><h4>You control fulfilment</h4><p>Confirm, dispatch and track every order yourself.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">The tools you get</div>
+    <h2>Three decisions, made easier</h2>
+    <div class="grid grid-3 mt-lg">
+      <div class="card card-secondary">
+        <span class="card-icon">🌱</span>
+        <h3>What to grow</h3>
+        <p>Enter your soil type, the season and expected rainfall. Get ranked crop recommendations with expected yield and profit per acre, so the next sowing decision isn't a guess.</p>
+        <a href="{% url 'advisory:crop_advisory' %}" class="btn btn-secondary btn-sm" style="margin-top:16px;">Open crop advisory</a>
+      </div>
+      <div class="card">
+        <span class="card-icon">💵</span>
+        <h3>What to charge</h3>
+        <p>See a predicted fair-price range for your crop, region and season before you list — based on historical mandi pricing patterns, not what a trader tells you it's worth.</p>
+        <a href="{% url 'advisory:price_prediction' %}" class="btn btn-primary btn-sm" style="margin-top:16px;">Open price prediction</a>
+      </div>
+      <div class="card card-buyer">
+        <span class="card-icon">📅</span>
+        <h3>When to sell</h3>
+        <p>Check the six-month demand forecast for your crop and region, so you can time your listing toward rising demand instead of a saturated market.</p>
+        <a href="{% url 'advisory:demand_forecast' %}" class="btn btn-buyer btn-sm" style="margin-top:16px;">Open demand forecast</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>What it costs</h2>
+      <p>Listing is free for your first 90 days on the platform. After that, a flat, transparent fee applies per completed order — never a percentage that scales against you as your harvest gets bigger. No fee is ever charged on a listing that doesn't sell.</p>
+      <p>Compare that to a typical mandi commission agent, who takes a percentage off the top regardless of how the sale actually went for you.</p>
+      <a href="{% url 'accounts:signup' %}" class="btn btn-secondary">Get started free</a>
+    </div>
+    <div class="split-media">
+      <h4>What you'll need to sign up</h4>
+      <ul class="stack-lg" style="padding-left:20px;">
+        <li>Your name and phone number</li>
+        <li>Your village or city, and state</li>
+        <li>Roughly how much land you farm (optional)</li>
+        <li>The crops you typically grow (optional)</li>
+      </ul>
+      <p class="field-hint mt-lg">That's it — no documents to upload to get your first listing live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container cta-banner">
+    <div>
+      <h2>Your next harvest deserves a fair price.</h2>
+      <p>Set up your farmer account and list your first product today.</p>
+    </div>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up as a farmer</a>
+  </div>
+</section>
+{% endblock %}

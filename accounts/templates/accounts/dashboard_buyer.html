@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Buyer Dashboard — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">Buyer dashboard</div>
+    <h1>Welcome back, {{ user.first_name|default:user.username }}.</h1>
+    <p class="lede">Track your orders and discover what's freshly listed.</p>
+
+    <div class="grid grid-3 mt-lg">
+      <div class="card"><h3 style="font-size:1.8rem;">{{ total_orders }}</h3><p>Total orders placed</p></div>
+      <div class="card card-buyer"><a href="{% url 'marketplace:product_list' %}" class="btn btn-buyer btn-sm">Browse marketplace</a></div>
+      <div class="card card-secondary"><a href="{% url 'advisory:demand_forecast' %}" class="btn btn-secondary btn-sm">Check demand forecast</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>Your order history</h2>
+    {% if orders %}
+      <table class="ledger mt-lg">
+        <thead><tr><th>Product</th><th>Farmer</th><th>Quantity</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td><a href="{% url 'marketplace:product_detail' order.product.pk %}">{{ order.product.name }}</a></td>
+            <td>{{ order.product.farmer.get_full_name|default:order.product.farmer.username }}</td>
+            <td>{{ order.quantity }} {{ order.product.get_unit_display }}</td>
+            <td>₹{{ order.total_price }}</td>
+            <td><span class="badge badge-status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>You haven't placed any orders yet. <a href="{% url 'marketplace:product_list' %}">Browse the marketplace</a> to find fresh produce near you.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

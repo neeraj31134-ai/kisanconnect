@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}List Produce — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <div class="eyebrow-mark" style="justify-content:center;">New listing</div>
+      <h1>List your produce</h1>
+      <p class="lede" style="margin:0 auto;">Buyers see this immediately once it's live.</p>
+    </div>
+
+    <div class="form-card" style="max-width:640px;">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="name">Crop / product name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field-group">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Select a category</option>
+            {% for cat in categories %}<option value="{{ cat.id }}">{{ cat.icon }} {{ cat.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="grid grid-2">
+          <div class="field-group">
+            <label for="price_per_unit">Price per unit (₹)</label>
+            <input type="number" step="0.01" id="price_per_unit" name="price_per_unit" required>
+          </div>
+          <div class="field-group">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit">
+              <option value="KG">Kilogram</option>
+              <option value="QUINTAL">Quintal</option>
+              <option value="TONNE">Tonne</option>
+              <option value="DOZEN">Dozen</option>
+              <option value="LITRE">Litre</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="field-group">
+            <label for="quantity_available">Quantity available</label>
+            <input type="number" step="0.1" id="quantity_available" name="quantity_available" required>
+          </div>
+          <div class="field-group">
+            <label for="harvest_date">Harvest date</label>
+            <input type="date" id="harvest_date" name="harvest_date" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="location">Farm location</label>
+          <input type="text" id="location" name="location" placeholder="Village / District" required>
+        </div>
+        <div class="field-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Variety, quality grade, growing method, anything a buyer should know." required></textarea>
+        </div>
+        <div class="field-group">
+          <label for="image">Photo (optional)</label>
+          <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        <div class="field-group">
+          <label><input type="checkbox" name="is_organic" style="width:auto; display:inline-block; margin-right:8px;"> This is organically grown</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Publish listing</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

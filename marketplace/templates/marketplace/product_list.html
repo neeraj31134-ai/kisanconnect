@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Marketplace — KisanConnect{% endblock %}
+{% block content %}
+<section class="section-tight section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Marketplace</div>
+    <h1>Fresh produce, listed directly by the farmer.</h1>
+    <p class="lede mb-0">{{ total_results }} listing{{ total_results|pluralize }} available right now.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form method="get" class="grid grid-4" style="align-items:end; margin-bottom:36px;">
+      <div class="field-group mb-0">
+        <label for="q">Search</label>
+        <input type="text" id="q" name="q" value="{{ query }}" placeholder="Crop or location">
+      </div>
+      <div class="field-group mb-0">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if cat.slug == selected_category %}selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group mb-0">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="newest" {% if sort == "newest" %}selected{% endif %}>Newest first</option>
+          <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>Price: low to high</option>
+          <option value="price_high" {% if sort == "price_high" %}selected{% endif %}>Price: high to low</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Apply filters</button>
+    </form>
+
+    {% if page_obj %}
+      <div class="grid grid-3">
+        {% for product in page_obj %}
+          <div class="product-card">
+            <div class="product-media">{{ product.category.icon|default:"🌾" }}</div>
+            <div class="product-body">
+              {% if product.is_organic %}<span class="badge badge-organic mb-0" style="align-self:flex-start; margin-bottom:8px;">Organic</span>{% endif %}
+              <h4>{{ product.name }}</h4>
+              <p class="product-meta">{{ product.location }} · Harvested {{ product.harvest_date }}</p>
+              <div class="product-price">₹{{ product.price_per_unit }}/{{ product.get_unit_display }}</div>
+              <p class="product-meta">{{ product.quantity_available }} {{ product.get_unit_display }} available · by {{ product.farmer.get_full_name|default:product.farmer.username }}</p>
+              <a href="{% url 'marketplace:product_detail' product.pk %}" class="btn btn-outline btn-sm" style="margin-top:auto;">View listing</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <div class="text-center mt-lg" style="display:flex; justify-content:center; gap:10px;">
+          {% if page_obj.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">Previous</a>{% endif %}
+          <span class="btn-sm" style="padding:9px 14px;">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page_obj.next_page_number }}&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">Next</a>{% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="card text-center">
+        <h3>No listings match your filters yet</h3>
+        <p>Try clearing the search or check back soon — new produce is listed daily.</p>
+        <a href="{% url 'marketplace:product_list' %}" class="btn btn-outline">Clear filters</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container cta-banner">
+    <div>
+      <h2>Growing something that should be here?</h2>
+      <p>List your produce and reach buyers directly.</p>
+    </div>
+    {% if user.is_authenticated and user.is_farmer %}
+      <a href="{% url 'marketplace:add_product' %}" class="btn btn-primary">List your produce</a>
+    {% else %}
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up as a farmer</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

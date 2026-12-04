@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Farmer Dashboard — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">Farmer dashboard</div>
+    <h1>Welcome back, {{ user.first_name|default:user.username }}.</h1>
+    <p class="lede">Here's what's happening with your listings and orders.</p>
+
+    <div class="grid grid-4 mt-lg">
+      <div class="card"><h3 style="font-size:1.8rem;">{{ total_listings }}</h3><p>Total listings</p></div>
+      <div class="card card-secondary"><h3 style="font-size:1.8rem;">{{ active_listings }}</h3><p>Active listings</p></div>
+      <div class="card card-buyer"><h3 style="font-size:1.8rem;">{{ orders|length }}</h3><p>Recent orders</p></div>
+      <div class="card card-accent"><a href="{% url 'marketplace:add_product' %}" class="btn btn-primary btn-sm">+ List new produce</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>Your listings</h2>
+    {% if products %}
+      <table class="ledger mt-lg">
+        <thead><tr><th>Product</th><th>Price</th><th>Quantity left</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for product in products %}
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>₹{{ product.price_per_unit }}/{{ product.get_unit_display }}</td>
+            <td>{{ product.quantity_available }} {{ product.get_unit_display }}</td>
+            <td><span class="badge {% if product.is_available %}badge-organic{% else %}badge-status-CANCELLED{% endif %}">{% if product.is_available %}Live{% else %}Sold out{% endif %}</span></td>
+            <td><a href="{% url 'marketplace:product_detail' product.pk %}">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>You haven't listed anything yet. <a href="{% url 'marketplace:add_product' %}">List your first product</a> to get started.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Recent orders on your produce</h2>
+    {% if orders %}
+      <table class="ledger mt-lg">
+        <thead><tr><th>Order</th><th>Buyer</th><th>Quantity</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.product.name }}</td>
+            <td>{{ order.buyer.get_full_name|default:order.buyer.username }}</td>
+            <td>{{ order.quantity }} {{ order.product.get_unit_display }}</td>
+            <td>₹{{ order.total_price }}</td>
+            <td><span class="badge badge-status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No orders yet. Once a buyer orders your produce, it'll show up here.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

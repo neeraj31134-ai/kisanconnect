@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Crop Advisory — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="eyebrow-mark">AI crop advisory</div>
+      <h1>What should you plant this season?</h1>
+      <p class="lede">Enter your soil type, the season and expected rainfall to get ranked crop recommendations with expected yield and profit per acre.</p>
+
+      <form method="post" class="form-card" style="max-width:none; padding:28px; margin-top:24px;">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="soil_type">Soil type</label>
+          <select id="soil_type" name="soil_type">
+            {% for s in soil_types %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="season">Season</label>
+          <select id="season" name="season">
+            {% for s in seasons %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="rainfall_mm">Expected rainfall (mm)</label>
+          <input type="number" id="rainfall_mm" name="rainfall_mm" value="800" min="0">
+          <p class="field-hint">Not sure? 800mm is a reasonable moderate default for most regions.</p>
+        </div>
+        <button type="submit" class="btn btn-secondary btn-block">Get recommendations</button>
+      </form>
+    </div>
+
+    <div class="split-media">
+      {% if results %}
+        <h4>Recommended crops, ranked</h4>
+        <table class="ledger mt-lg">
+          <thead><tr><th>Crop</th><th>Confidence</th><th>Expected yield</th><th>Expected profit/acre</th></tr></thead>
+          <tbody>
+            {% for r in results %}
+              <tr>
+                <td><strong>{{ r.crop }}</strong></td>
+                <td>{{ r.confidence }}%</td>
+                <td>{{ r.expected_yield }}</td>
+                <td>{{ r.expected_profit_per_acre }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p class="field-hint mt-lg mb-0">Ranked by fit for your soil, season and rainfall input.</p>
+      {% else %}
+        <h4>How this works</h4>
+        <p>Fill in your land's soil type, the season you're planting for, and roughly how much rainfall you expect. Submit to see which crops are statistically likely to perform best on your land.</p>
+        <p class="field-hint mb-0">In production, this model is a classifier trained on the Kaggle Crop Recommendation dataset (soil NPK values, temperature, humidity, pH, rainfall). This demo uses a compact rule table approximating that model's decision surface.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Why this matters</div>
+    <h2>Crop choice is usually made on habit, not data</h2>
+    <p class="lede">Most smallholder farmers plant the same crop their family always has, regardless of shifting soil conditions or rainfall patterns. A single ill-suited season can wipe out a year's income. This tool gives farmers a second, data-backed opinion before they commit seed and labour to a season.</p>
+  </div>
+</section>
+{% endblock %}

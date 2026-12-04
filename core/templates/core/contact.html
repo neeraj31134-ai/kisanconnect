@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Contact — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="eyebrow-mark">Contact us</div>
+      <h1>Have a question we haven't answered yet?</h1>
+      <p class="lede">Whether you're a farmer with a listing issue, a buyer with a delivery question, or a college evaluator reviewing this project, reach out below.</p>
+      <div class="stack-lg mt-lg">
+        <div>
+          <h4>Support</h4>
+          <p>support@kisanconnect.example · Mon–Sat, 9am–7pm IST</p>
+        </div>
+        <div>
+          <h4>Head office</h4>
+          <p>KisanConnect Technologies, AB Road, Indore, Madhya Pradesh, India</p>
+        </div>
+        <div>
+          <h4>For partnerships</h4>
+          <p>partners@kisanconnect.example</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3 class="mt-0">Send us a message</h3>
+      <form method="post">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field-group">
+          <label for="role">I am a</label>
+          <select id="role" name="role">
+            <option>Farmer</option>
+            <option>Buyer</option>
+            <option>Evaluator / Recruiter</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Log in — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <div class="eyebrow-mark" style="justify-content:center;">Welcome back</div>
+      <h1>Log in to KisanConnect</h1>
+    </div>
+
+    <div class="form-card">
+      <form method="post">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="id_username">Username</label>
+          {{ form.username }}
+        </div>
+        <div class="field-group">
+          <label for="id_password">Password</label>
+          {{ form.password }}
+        </div>
+
+        {% if form.errors %}
+          <div class="alert alert-error">Your username and password didn't match. Please try again.</div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+      <p class="text-center field-hint mt-lg mb-0">New to KisanConnect? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

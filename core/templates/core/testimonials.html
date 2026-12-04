@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Success Stories — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">Success stories</div>
+    <h1 class="max-w-content">Real transactions, told by the people on either end of them.</h1>
+    <p class="lede">These stories are illustrative composites written for this academic project, based on documented patterns in direct farmer-to-buyer trade — they represent the kind of outcome KisanConnect is designed to produce.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container grid grid-3">
+    <div class="card">
+      <h3>"I finally know what my wheat is actually worth."</h3>
+      <p>Before listing on KisanConnect, Ramesh sold his wheat to a local commission agent at whatever price was quoted that morning. Using the price prediction tool, he now lists at a data-backed range and negotiates from a position of information, not guesswork.</p>
+      <p class="field-hint">— Wheat farmer, Ujjain district</p>
+    </div>
+    <div class="card card-secondary">
+      <h3>"We know exactly which farm our tomatoes came from."</h3>
+      <p>A mid-sized restaurant switched from a wholesale vendor to ordering tomatoes and onions directly from three verified farms near their city, cutting two days off their supply chain and improving freshness.</p>
+      <p class="field-hint">— Restaurant owner, Nashik</p>
+    </div>
+    <div class="card card-buyer">
+      <h3>"The crop advisory told me to switch before I lost another season."</h3>
+      <p>After two disappointing seasons growing a crop unsuited to her soil type, Lakshmi used the crop advisory tool and switched to a recommended alternative with a stronger yield outlook for her land.</p>
+      <p class="field-hint">— Farmer, Belagavi district</p>
+    </div>
+    <div class="card">
+      <h3>"No more waiting for the trader to decide the price."</h3>
+      <p>Suresh used to wait until his produce reached the mandi to find out what he'd be paid. Now he sets his price up front, backed by the platform's suggested range, and buyers order at that number.</p>
+      <p class="field-hint">— Onion farmer, Nagpur district</p>
+    </div>
+    <div class="card card-secondary">
+      <h3>"Our shop's margins improved without raising prices for customers."</h3>
+      <p>A neighbourhood retailer began sourcing seasonal vegetables directly from two farms, removing a wholesaler's markup and passing part of the savings on to regular customers.</p>
+      <p class="field-hint">— Retailer, Indore</p>
+    </div>
+    <div class="card card-buyer">
+      <h3>"The demand forecast helped me time my harvest sale."</h3>
+      <p>Instead of selling the entire soybean harvest at once, a farmer staggered sales across two months after the demand forecast tool showed rising prices ahead, improving the overall return.</p>
+      <p class="field-hint">— Soybean farmer, Ludhiana district</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta-banner">
+    <div>
+      <h2>Add your own story to this list.</h2>
+      <p>Join as a farmer or buyer and start your first transaction today.</p>
+    </div>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-primary">Sign up now</a>
+  </div>
+</section>
+{% endblock %}

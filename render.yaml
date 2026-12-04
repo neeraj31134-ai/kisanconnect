@@ -1,0 +1,25 @@
+# Render Blueprint: creates the web service and a PostgreSQL database together.
+services:
+  - type: web
+    name: kisanconnect
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kisanconnect-db
+          property: connectionString
+
+databases:
+  - name: kisanconnect-db
+    plan: free

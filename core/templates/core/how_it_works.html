@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}How KisanConnect works{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow-mark">How it works</div>
+    <h1 class="max-w-content">From soil to sale, in six steps.</h1>
+    <p class="lede">Two journeys run through the same platform — one for the person growing the crop, one for the person buying it. Here's exactly what happens at each step.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>The farmer's journey</h2>
+    <div class="timeline mt-lg">
+      <div class="timeline-step">
+        <div class="timeline-num">1</div>
+        <div><h3>Sign up as a farmer</h3><p>Create an account with your name, phone number, village or city, and state. Takes under two minutes, no paperwork required to get started.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">2</div>
+        <div><h3>Check crop advisory (optional)</h3><p>Before you plant, enter your soil type, the current season and expected rainfall. The advisory tool ranks the crops most likely to perform well on your land, with expected yield and profit per acre.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">3</div>
+        <div><h3>Check the price prediction</h3><p>Before you list, see a suggested fair price range for your crop, based on your region and the season. You still set the final number — this just removes the guesswork.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">4</div>
+        <div><h3>List your produce</h3><p>Add crop name, quantity, unit price, harvest date and a description. Mark it organic if applicable. Your listing goes live immediately.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">5</div>
+        <div><h3>Confirm incoming orders</h3><p>When a buyer orders, you'll see it in your dashboard. Confirm it, arrange dispatch, and update the status as it moves.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">6</div>
+        <div><h3>Get paid, in full</h3><p>The price you set is the price you receive — no commission cut, no reseller markup absorbed along the way.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>The buyer's journey</h2>
+    <div class="timeline mt-lg">
+      <div class="timeline-step">
+        <div class="timeline-num">1</div>
+        <div><h3>Sign up as a buyer</h3><p>Whether you're a retailer, restaurant, wholesaler or an individual household, create an account and tell us what kind of buyer you are.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">2</div>
+        <div><h3>Browse or search the marketplace</h3><p>Filter by crop category, region or price range. Every listing shows the farm's location and the harvest date, so you know exactly how fresh it is.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">3</div>
+        <div><h3>Check the demand forecast (optional)</h3><p>If you're sourcing at volume, the demand forecast tool shows a six-month outlook per crop and region — useful for planning ahead of price swings.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">4</div>
+        <div><h3>Place your order</h3><p>Choose your quantity, confirm the delivery address, and place the order directly with the farmer — no intermediary in the loop.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">5</div>
+        <div><h3>Track it through delivery</h3><p>Watch the order move from placed to confirmed, dispatched and delivered, right from your dashboard.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">6</div>
+        <div><h3>Rate the transaction</h3><p>Leave a rating so other buyers can trust the same farmer, and so good farmers build a visible track record on the platform.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container cta-banner">
+    <div>
+      <h2>Pick your side and get started</h2>
+      <p>Both journeys begin with the same two-minute signup.</p>
+    </div>
+    <div class="btn-row" style="display:flex; gap:14px;">
+      <a href="{% url 'core:for_farmers' %}" class="btn btn-secondary">I'm a farmer</a>
+      <a href="{% url 'core:for_buyers' %}" class="btn btn-buyer">I'm a buyer</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

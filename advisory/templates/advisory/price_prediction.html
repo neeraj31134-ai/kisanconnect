@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Price Prediction — KisanConnect{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="eyebrow-mark">AI price prediction</div>
+      <h1>What's a fair price for your harvest?</h1>
+      <p class="lede">This tool estimates a fair price range using historical mandi pricing patterns for your crop, region and season — so you can list with confidence instead of guessing.</p>
+
+      <form method="post" class="form-card" style="max-width:none; padding:28px; margin-top:24px;">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="crop">Crop</label>
+          <select id="crop" name="crop">
+            {% for c in crops %}<option value="{{ c }}" {% if result.crop == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="region">Region</label>
+          <select id="region" name="region">
+            {% for r in regions %}<option value="{{ r }}" {% if result.region == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="season">Season</label>
+          <select id="season" name="season">
+            {% for s in seasons %}<option value="{{ s }}" {% if result.season == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Predict fair price</button>
+      </form>
+    </div>
+
+    <div class="split-media">
+      {% if result %}
+        <h4>Suggested price for {{ result.crop }}</h4>
+        <div class="product-price" style="font-size:2.2rem;">₹{{ result.predicted_price }}/kg</div>
+        <p class="field-hint">{{ result.region }} · {{ result.season }} season</p>
+        <table class="ledger mt-lg">
+          <tr><th>Suggested range</th><td>₹{{ result.price_range_low }} – ₹{{ result.price_range_high }}/kg</td></tr>
+          <tr><th>Model confidence</th><td>{{ result.confidence }}%</td></tr>
+        </table>
+        <p class="field-hint mt-lg mb-0">This is a suggestion, not a rule — you always set the final listed price.</p>
+      {% else %}
+        <h4>How this works</h4>
+        <p>Select your crop, region and the current season, then submit the form to see a suggested fair-price range drawn from historical pricing patterns.</p>
+        <p class="field-hint mb-0">In production, this model is trained on Agmarknet mandi price data with an XGBoost regressor. This demo uses a lightweight rule-based approximation so the tool works instantly without a training pipeline.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow-mark">Why this matters</div>
+    <h2>Price information shouldn't stop at the mandi gate</h2>
+    <p class="lede">Farmers without access to real-time pricing data are structurally disadvantaged in negotiations with commission agents and traders, who see aggregated demand and price trends the farmer doesn't. This tool exists to close exactly that information gap — for free, on every listing.</p>
+  </div>
+</section>
+{% endblock %}
